@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_clean_architecture/core/config/app_config.dart';
+import 'package:flutter_clean_architecture/core/di/injector.dart';
+import 'package:flutter_clean_architecture/core/localization/generated/l10n.dart';
 import 'package:flutter_clean_architecture/core/routes/app_router.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 
 void main() {
   AppConfig().init(ENV.DEV); // or ENV.PROD based on your environment
+  setupDI();
   runApp(const MyApp());
 }
 
@@ -15,11 +19,16 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp.router(
       title: AppConfig().environment.appName,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
-      ),
+      theme: ThemeData(colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple)),
       routerConfig: AppRouter.router,
       debugShowCheckedModeBanner: false,
+      supportedLocales: S.delegate.supportedLocales,
+      localizationsDelegates: [
+        S.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
       // routes: AppRouter.router,
     );
   }
