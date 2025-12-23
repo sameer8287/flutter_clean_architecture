@@ -6,19 +6,17 @@ abstract class AppEnvironment {
 
 class Development implements AppEnvironment {
   @override
-  String get baseUrl => 'https://api.dev.example.com';
+  String get baseUrl => 'https://api.themoviedb.org/3';
 
   @override
-  // TODO: implement appName
   String get appName => "DEV APP";
 }
 
 class Production implements AppEnvironment {
   @override
-  String get baseUrl => 'https://api.example.com';
+  String get baseUrl => 'https://api.themoviedb.org/3';
 
   @override
-  // TODO: implement appName
   String get appName => "PROD APP";
 }
 

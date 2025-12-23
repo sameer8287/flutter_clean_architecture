@@ -1,9 +1,9 @@
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
-import '../netwok_managers/dio_container.dart';
+import '../netwok_managers/dio_client.dart';
 
 final getIt = GetIt.instance;
 
 void setupDI() {
-  // getIt.registerLazySingleton<Dio>(() => DioClient.create());
+  getIt.registerLazySingleton<Dio>(() => DioClient().create());
 }
