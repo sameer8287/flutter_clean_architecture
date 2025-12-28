@@ -21,6 +21,6 @@ class _MovieState extends State<Movie> {
 
   @override
   Widget build(BuildContext context) {
-    return Center(child: Text("Home"));
+    return Center(child: const Text("Home"));
   }
 }

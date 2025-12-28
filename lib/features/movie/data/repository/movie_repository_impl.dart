@@ -5,6 +5,7 @@ import 'package:flutter_clean_architecture/features/movie/data/model/movie_list_
 import 'package:flutter_clean_architecture/features/movie/domain/repository/movie_repository.dart';
 import 'package:fpdart/fpdart.dart';
 import '../../../../core/utiles/dio_exception_handler.dart';
+import '../../domain/usecase/movie_use_case.dart';
 import '../api/movie_client.dart';
 
 class MovieRepositoryImpl extends MovieRepository {
@@ -13,8 +14,8 @@ class MovieRepositoryImpl extends MovieRepository {
   MovieRepositoryImpl({required this.movieClient});
 
   @override
-  EitherMovieList<MovieListModel> getNowPlaying(int page, {String? language}) async {
-    String error;
+  EitherMovieData<MovieListModel> getNowPlaying(int page, {String? language}) async {
+    String? error;
     try {
       final data = await movieClient.getNowPlaying(language ?? "en-US", page);
       return Either.right(data);
@@ -26,26 +27,32 @@ class MovieRepositoryImpl extends MovieRepository {
       AppLogger.e(e.toString());
       AppLogger.e(stackTrace.toString());
     }
-    return Either.left(error.toString());
+    return Either.left(error ?? "Something went wrong");
   }
 
   @override
-  Future<MovieListModel?> getTrending(int page, {String? language}) async {
+  EitherMovieData<MovieListModel> getTrending(int page, {String? language}) async {
+    String? error;
     try {
       final data = await movieClient.getTrending(language ?? "en-US", page);
-      return data;
+      return Either.right(data);
+    } on DioException catch (e, stackTrace) {
+      AppLogger.e(e.toString());
+      AppLogger.e(stackTrace.toString());
+      error = DioExceptionHandler.handleException(e);
     } catch (e, stackTrace) {
       AppLogger.e(e.toString());
       AppLogger.e(stackTrace.toString());
     }
-    return null;
+    return Either.left(error ?? "Something went wrong");
   }
 
   @override
-  Future<MovieDetailModel?> getMovieDetail(int id, {String? language}) async {
+  EitherMovieData<MovieDetailModel> getMovieDetail(int id, {String? language}) async {
+    String? error;
     try {
       final data = await movieClient.getMovieDetail(id, language ?? "en-US");
-      return data;
+      return Either.right(data);
     } on DioException catch (e, stackTrace) {
       AppLogger.e(stackTrace.toString());
       AppLogger.e(DioExceptionHandler.handleException(e));
@@ -53,6 +60,6 @@ class MovieRepositoryImpl extends MovieRepository {
       AppLogger.e(e.toString());
       AppLogger.e(stackTrace.toString());
     }
-    return null;
+    return Either.left(error ?? "Something went wrong");
   }
 }
