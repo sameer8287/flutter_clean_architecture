@@ -51,15 +51,15 @@ class LandingPage extends StatelessWidget {
           }
         },
       ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () async {
-          final leak = await LeakTracking.collectLeaks();
-
-          for (final l in leak.all) {
-            debugPrint(l.trackedClass);
-          }
-        },
-      ),
+      // floatingActionButton: FloatingActionButton(
+      //   onPressed: () async {
+      //     final leak = await LeakTracking.collectLeaks();
+      //
+      //     for (final l in leak.all) {
+      //       debugPrint(l.trackedClass);
+      //     }
+      //   },
+      // ),
     );
   }
 }
