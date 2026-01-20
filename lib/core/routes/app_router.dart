@@ -1,17 +1,22 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_clean_architecture/core/routes/route_names.dart';
 import 'package:flutter_clean_architecture/features/bookmark/bookmark.dart';
+import 'package:flutter_clean_architecture/features/login/presentation/bloc/auth_bloc.dart';
+import 'package:flutter_clean_architecture/features/login/presentation/login_screen.dart';
+import 'package:flutter_clean_architecture/features/movie/data/data_source/movie_remote_data_source.dart';
 import 'package:flutter_clean_architecture/features/movie/data/repository/movie_repository_impl.dart';
 import 'package:flutter_clean_architecture/features/movie/domain/usecase/movie_use_case.dart';
 import 'package:flutter_clean_architecture/features/movie/presentation/movie.dart';
-import 'package:flutter_clean_architecture/features/movie/presentation/view_model/movie_view_model.dart';
 import 'package:flutter_clean_architecture/features/profile/profile.dart';
+import 'package:flutter_clean_architecture/features/todo/presentaion/todo_screen.dart';
 import 'package:go_router/go_router.dart';
-import 'package:provider/provider.dart';
-
 import '../../features/landing_page.dart';
 import '../../features/movie/data/api/movie_client.dart';
+import '../../features/movie/presentation/bloc/counter_bloc.dart';
+import '../../features/movie/presentation/bloc/movie_bloc.dart';
+import '../../features/todo/presentaion/bloc/todo_bloc.dart';
 import '../di/injector.dart';
 
 final _rootNavigatorKey = GlobalKey<NavigatorState>();
@@ -25,21 +30,26 @@ class AppRouter {
     routes: [
       homeShellRoute,
 
-      // GoRoute(
-      //   path: RouteName.login,
-      //   name: RouteName.login,
-      //   pageBuilder: (context, state) {
-      //     return MaterialPage(
-      //       child: ChangeNotifierProvider(
-      //         create: (context) {
-      //           final loginUseCase = LoginUseCase(LoginRepositoryImpl(LoginApi()));
-      //           return LoginProvider(loginUseCase);
-      //         },
-      //         child: LoginScreen(),
-      //       ),
-      //     );
-      //   },
-      // ),
+      GoRoute(
+        path: RouteName.todoList,
+        name: RouteName.todoList,
+        pageBuilder: (context, state) {
+          return MaterialPage(
+            // child: BlocProvider(create: (context) => TodoCubit(), child: TodoScreen()),
+            child: BlocProvider(create: (context) => TodoBloc(), child: TodoScreen()),
+          );
+        },
+      ),
+
+      GoRoute(
+        path: RouteName.authLogin,
+        name: RouteName.authLogin,
+        pageBuilder: (context, state) {
+          return MaterialPage(
+            child: BlocProvider(create: (context) => AuthBloc(), child: LoginScreen()),
+          );
+        },
+      ),
     ],
   );
 
@@ -54,14 +64,24 @@ class AppRouter {
         name: RouteName.movies,
         pageBuilder: (context, state) {
           return MaterialPage(
-            child: ChangeNotifierProvider(
+            child: BlocProvider(
               create: (context) {
-                final movieClient = MovieClient(getIt<Dio>());
-                final movieUseCase = MovieUseCase(movieRepository: MovieRepositoryImpl(movieClient: movieClient));
-                return MovieViewModel(movieUseCase: movieUseCase);
+                final movieUseCase = MovieUseCase(
+                  movieRepository: MovieRepositoryImpl(movieDataSource: MovieRemoteDataSourceImpl()),
+                );
+                return MovieBloc(movieUseCase: movieUseCase);
               },
-              child: Movie(),
+              child: const Movie(),
             ),
+
+            // ChangeNotifierProvider(
+            //   create: (context) {
+            //     final movieClient = MovieClient(getIt<Dio>());
+            //     final movieUseCase = MovieUseCase(movieRepository: MovieRepositoryImpl(movieClient: movieClient));
+            //     return MovieViewModel(movieUseCase: movieUseCase);
+            //   },
+            //   child: Movie(),
+            // ),
           );
         },
       ),

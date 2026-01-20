@@ -6,18 +6,18 @@ import 'package:flutter_clean_architecture/features/movie/domain/repository/movi
 import 'package:fpdart/fpdart.dart';
 import '../../../../core/utiles/dio_exception_handler.dart';
 import '../../domain/usecase/movie_use_case.dart';
-import '../api/movie_client.dart';
+import '../data_source/movie_remote_data_source.dart';
 
 class MovieRepositoryImpl extends MovieRepository {
-  final MovieClient movieClient;
+  final MovieRemoteDataSource movieDataSource;
 
-  MovieRepositoryImpl({required this.movieClient});
+  MovieRepositoryImpl({required this.movieDataSource});
 
   @override
   EitherMovieData<MovieListModel> getNowPlaying(int page, {String? language}) async {
     String? error;
     try {
-      final data = await movieClient.getNowPlaying(language ?? "en-US", page);
+      final data = await movieDataSource.getNowPlaying(page, language: language ?? "en-US");
       return Either.right(data);
     } on DioException catch (e, stackTrace) {
       AppLogger.e(e.toString());
@@ -34,7 +34,7 @@ class MovieRepositoryImpl extends MovieRepository {
   EitherMovieData<MovieListModel> getTrending(int page, {String? language}) async {
     String? error;
     try {
-      final data = await movieClient.getTrending(language ?? "en-US", page);
+      final data = await movieDataSource.getTrending(page, language: language ?? "en-US");
       return Either.right(data);
     } on DioException catch (e, stackTrace) {
       AppLogger.e(e.toString());
@@ -51,7 +51,7 @@ class MovieRepositoryImpl extends MovieRepository {
   EitherMovieData<MovieDetailModel> getMovieDetail(int id, {String? language}) async {
     String? error;
     try {
-      final data = await movieClient.getMovieDetail(id, language ?? "en-US");
+      final data = await movieDataSource.getMovieDetail(id, language: language ?? "en-US");
       return Either.right(data);
     } on DioException catch (e, stackTrace) {
       AppLogger.e(stackTrace.toString());

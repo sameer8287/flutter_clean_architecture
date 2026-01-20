@@ -45,6 +45,8 @@ dependencies:
     sdk: flutter
   fpdart: ^1.2.0
   leak_tracker: ^11.0.2
+  flutter_bloc: ^9.1.1
+  equatable: ^2.0.8
 
 dev_dependencies:
   flutter_test:
