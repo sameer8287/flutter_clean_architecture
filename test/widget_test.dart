@@ -6,6 +6,11 @@
 // tree, read text, and verify that the values of widget properties are correct.
 
 import 'package:flutter/material.dart';
+import 'package:flutter_clean_architecture/core/localization/generated/l10n.dart';
+import 'package:flutter_clean_architecture/core/routes/route_names.dart';
+import 'package:flutter_clean_architecture/features/landing_page.dart';
+import 'package:flutter_clean_architecture/features/movie/presentation/movie.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:flutter_clean_architecture/main.dart';
@@ -27,4 +32,25 @@ void main() {
     expect(find.text('0'), findsNothing);
     expect(find.text('1'), findsOneWidget);
   });
+
+  testWidgets("Test Main", (WidgetTester tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: [
+          S.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        home: Movie(), //LandingPage(child: Movie(), location: RouteName.movies),
+      ),
+    );
+
+    final textWidget = find.byKey(ValueKey("t"));
+    
+    await tester.enterText(textWidget, "Hello World");
+
+    expect(find.text("Hello World"), findsOne);
+  });
+
 }

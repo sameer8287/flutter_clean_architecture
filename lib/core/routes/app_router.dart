@@ -1,4 +1,3 @@
-import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_clean_architecture/core/routes/route_names.dart';
@@ -13,11 +12,8 @@ import 'package:flutter_clean_architecture/features/profile/profile.dart';
 import 'package:flutter_clean_architecture/features/todo/presentaion/todo_screen.dart';
 import 'package:go_router/go_router.dart';
 import '../../features/landing_page.dart';
-import '../../features/movie/data/api/movie_client.dart';
-import '../../features/movie/presentation/bloc/counter_bloc.dart';
 import '../../features/movie/presentation/bloc/movie_bloc.dart';
 import '../../features/todo/presentaion/bloc/todo_bloc.dart';
-import '../di/injector.dart';
 
 final _rootNavigatorKey = GlobalKey<NavigatorState>();
 final _homeNavigatorKey = GlobalKey<NavigatorState>();
@@ -50,6 +46,16 @@ class AppRouter {
           );
         },
       ),
+
+      // GoRoute(
+      //   path: RouteName.movieDetail,
+      //   name: RouteName.movieDetail,
+      //
+      //   pageBuilder: (context, state) {
+      //     final id = int.tryParse(state.uri.queryParameters["id"] ?? "") ?? 0;
+      //     return MaterialPage(child: MovieDetail(id: id));
+      //   },
+      // ),
     ],
   );
 

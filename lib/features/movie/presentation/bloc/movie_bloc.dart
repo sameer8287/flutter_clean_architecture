@@ -33,5 +33,13 @@ class MovieBloc extends Bloc<MovieEvents, MovieState> {
   Future<void> _getMovieDetails(GetMovieDetail event, Emitter<MovieState> emit) async {
     emit(MovieLoading());
     final result = await movieUseCase.getMovieDetail(event.id);
+    result.fold(
+      (onLeft) {
+        emit(MovieError(message: onLeft.toString()));
+      },
+      (onRight) {
+        emit(MovieDetails(movieDetails: onRight));
+      },
+    );
   }
 }
