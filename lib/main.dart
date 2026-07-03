@@ -19,21 +19,21 @@ void main() {
   };
 
   runZonedGuarded(
-        () {
+    () {
       WidgetsFlutterBinding.ensureInitialized();
 
-      LeakTracking.phase = PhaseSettings(leakDiagnosticConfig: LeakDiagnosticConfig(collectStackTraceOnStart: true));
-      FlutterMemoryAllocations.instance.addListener(
-            (ObjectEvent event) => LeakTracking.dispatchObjectEvent(event.toMap()),
-      );
-      LeakTracking.start();
+      // LeakTracking.phase = PhaseSettings(leakDiagnosticConfig: LeakDiagnosticConfig(collectStackTraceOnStart: true));
+      // FlutterMemoryAllocations.instance.addListener(
+      //       (ObjectEvent event) => LeakTracking.dispatchObjectEvent(event.toMap()),
+      // );
+      // LeakTracking.start();
       AppConfig().init(ENV.DEV); // or ENV.PROD based on your environment
       setupDI();
       Bloc.observer = AppBlocObserver();
 
       runApp(const MyApp());
     },
-        (error, stack) {
+    (error, stack) {
       AppLogger.e(" runZonedGuarded Error ${error.toString()}");
       // AppLogger.e(stack.toString());
     },

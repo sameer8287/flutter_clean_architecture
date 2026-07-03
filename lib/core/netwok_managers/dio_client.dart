@@ -4,7 +4,6 @@ import 'package:flutter_clean_architecture/core/netwok_managers/dio_retry_mechan
 import 'dio_interceptor.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 
-
 class DioClient {
   Dio create() {
     final dio = Dio(
